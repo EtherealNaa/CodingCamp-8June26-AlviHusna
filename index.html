@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-grid">
+
+    <!-- Dashboard: summary cards, month selector, charts, budget rows -->
+    <section id="dashboard" class="panel">
+      <h1>Dashboard</h1>
+
+      <!-- Month selector -->
+      <div id="month-selector-container"></div>
+
+      <!-- Summary cards -->
+      <div id="summary-cards">
+        <div class="card" id="card-income">
+          <span class="card-label">Total Income</span>
+          <span class="card-value" id="total-income">$0.00</span>
+        </div>
+        <div class="card" id="card-expenses">
+          <span class="card-label">Total Expenses</span>
+          <span class="card-value" id="total-expenses">$0.00</span>
+        </div>
+        <div class="card" id="card-balance">
+          <span class="card-label">Net Balance</span>
+          <span class="card-value" id="net-balance">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div id="charts-container">
+        <div id="donut-chart-container">
+          <h2>Expense Distribution</h2>
+          <canvas id="donut-chart" width="300" height="300" aria-label="Donut chart of expense distribution by category" role="img"></canvas>
+        </div>
+        <div id="bar-chart-container">
+          <h2>Budget vs. Actual</h2>
+          <canvas id="bar-chart" width="400" height="300" aria-label="Bar chart comparing expenses against budget by category" role="img"></canvas>
+        </div>
+      </div>
+
+      <!-- Budget rows -->
+      <div id="budget-rows"></div>
+    </section>
+
+    <!-- Transaction list: sort/filter controls + transaction cards -->
+    <section id="transaction-list" class="panel">
+      <h2>Transactions</h2>
+
+      <!-- Transaction form -->
+      <div id="transaction-form-container"></div>
+
+      <!-- Sort and filter controls -->
+      <div id="transaction-controls"></div>
+
+      <!-- Transaction cards -->
+      <div id="transaction-cards"></div>
+    </section>
+
+    <!-- Category manager: add/delete custom categories -->
+    <section id="category-manager" class="panel">
+      <h2>Categories</h2>
+      <div id="category-form-container"></div>
+      <div id="category-list"></div>
+    </section>
+
+  </div>
+
+  <!-- Toast / notification container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
